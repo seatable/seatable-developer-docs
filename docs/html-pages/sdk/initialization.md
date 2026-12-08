@@ -97,7 +97,7 @@ All SDK methods are asynchronous and return promises — always `await` them. Ro
 
 ## Next steps
 
-- [Rows](rows.md) — list, add, update and delete rows, including batch operations.
+- [Rows](rows.md) — list, query, add, update and delete rows, including batch operations.
 - [Links](links.md) — incrementally add and remove linked records.
 - [Users](users.md) — read the signed-in user and resolve collaborators.
 - [Actions](actions.md) — send notifications and emails, and run configured Python scripts.
