@@ -7956,7 +7956,7 @@ All SDK methods are asynchronous and return promises — always `await` them. Ro
 
 ## Next steps
 
-- [Rows](rows.md) — list, add, update and delete rows, including batch operations.
+- [Rows](rows.md) — list, query, add, update and delete rows, including batch operations.
 - [Links](links.md) — incrementally add and remove linked records.
 - [Users](users.md) — read the signed-in user and resolve collaborators.
 - [Actions](actions.md) — send notifications and emails, and run configured Python scripts.
@@ -8000,6 +8000,41 @@ Row operations on the `seatable-html-page-sdk`. All methods are asynchronous —
     const res = await sdk.listRows({ tableName: "Employees", start: 0, limit: 50 });
     const rows = res.data.results;
     const columns = res.data.metadata;
+    ```
+
+## Query rows
+
+    Query rows from a specific table that match one or more column values, with pagination.
+
+    ```js
+    sdk.queryRows({ tableName, conditions, start, limit });
+    ```
+
+    __Parameters__
+
+    `tableName`
+    :   string — name of the target table
+
+    `conditions`
+    :   array — objects of the form `{ columnName, value }`, where `columnName` is the name of the column to match and `value` is the value to search for
+
+    `start`
+    :   number — starting index for pagination (optional)
+
+    `limit`
+    :   number — number of rows to retrieve (optional)
+
+    __Returns__ `.data` holds `{ metadata, results }`, like [`listRows`](#list-rows): `results` is the array of matching row objects, `metadata` the column definitions.
+
+    __Example__
+    ```js
+    const res = await sdk.queryRows({
+      tableName: "Orders",
+      conditions: [{ columnName: "Order Number", value: "TEST2026070001" }],
+      start: 0,
+      limit: 100,
+    });
+    const rows = res.data.results;
     ```
 
 ## Add rows
